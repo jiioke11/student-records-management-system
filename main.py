@@ -26,5 +26,10 @@ students = [
 ]
 cursor.executemany("INSERT OR IGNORE INTO students VALUES (?, ?, ?, ?, ?)", students)
 
+cursor.execute("SELECT id, first_name, last_name, email FROM students")
+rows = cursor.fetchall()
+for row in rows:
+    print(row)
+
 conn.commit()
 conn.close()  # iv
